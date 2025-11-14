@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hospital Queue Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><span class="logo">🖥️</span> Hospital Queue Management System</h1>
+      <div class="subtitle">Efficient Patient Care & Queue Management</div>
+      <nav>
+        <a href="#" onclick="showTab('registration'); return false;" class="active" id="link-registration">Patient Registration</a>
+        <a href="#" onclick="showTab('queue'); return false;" id="link-queue">My Queue Status</a>
+        <a href="#" onclick="showTab('doctor'); return false;" id="link-doctor">Doctor Dashboard</a>
+        <a href="#" onclick="showTab('admin'); return false;" id="link-admin">Admin Dashboard</a>
+        <a href="#" onclick="showTab('public'); return false;" id="link-public">Public Display</a>
+      </nav>
+    </header>
+    <main>
+      <!-- 1. Patient Registration Tab -->
+      <section class="tab" id="tab-registration">
+        <form id="regForm" class="card">
+          <h2>Patient Registration</h2>
+          <label>Full Name</label>
+          <input type="text" required>
+          <label>Department</label>
+          <select required>
+            <option value="">Select Department</option>
+            <option value="General">General</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Ortho">Ortho</option>
+          </select>
+          <label>Contact Number</label>
+          <input type="text" required pattern="[0-9]{10}">
+          <button type="submit">Register & Get Token</button>
+        </form>
+        <div id="tokenBox" class="token-card" style="display:none;">
+          <h3>Your Token</h3>
+          <div class="token-number" id="tokenDisplay"></div>
+          <div>Department: <span id="tokenDept">General</span></div>
+          <div>Queue Position: <span id="tokenPos">1</span></div>
+          <div>Estimated Wait Time: <span id="tokenWait">15 minutes</span></div>
+          <div class="token-note">Please wait for your token to be called.</div>
+        </div>
+      </section>
+
+      <!-- 2. My Queue Status Tab -->
+      <section class="tab" id="tab-queue" style="display:none;">
+        <form id="queueForm" class="card">
+          <h2>My Queue Status</h2>
+          <label>Enter Your Token Number</label>
+          <div class="queue-row">
+            <input type="text" id="tokenCheck" placeholder="e.g., G001">
+            <button type="submit">Check Status</button>
+          </div>
+        </form>
+        <div class="card" id="statusCard" style="display:none;">
+          <h2>Current Queue Status</h2>
+          <div class="status-token"><b id="queueToken">G001</b> - <span id="queueName">varshitha</span></div>
+          <span id="queueStatusLabel" class="status-label waiting">WAITING</span>
+        </div>
+      </section>
+
+      <!-- 3. Doctor Dashboard Tab -->
+      <section class="tab" id="tab-doctor" style="display:none;">
+        <form id="docLoginForm" class="card">
+          <h2>Doctor Login</h2>
+          <label>Email</label>
+          <input type="email" required value="doctor@hospital.com">
+          <label>Password</label>
+          <input type="password" required value="doc123">
+          <button type="submit">Login</button>
+          <div class="demo">Demo: doctor@hospital.com / doc123</div>
+        </form>
+        <div class="card" id="doctorDashboard" style="display:none;">
+          <h3>Welcome, Dr. Rajesh Kumar</h3>
+          <div>Department: General</div>
+          <div class="doctor-row">
+            <div>Patients in Queue<br><span id="docQueueCount">1</span></div>
+            <div>Patients Served Today<br><span id="docServed">0</span></div>
+          </div>
+          <h4>Your Patients Queue</h4>
+          <div class="doc-patient-card">
+            <b>G001 - varshitha</b><br>
+            Department: General<br>
+            Contact: 141414141<br>
+            Status: <span class="status-label waiting">WAITING</span><br>
+            Registered: 04:23:07
+            <button class="start-btn">Start Consultation</button>
+          </div>
+          <button onclick="docLogout()" class="logout-btn">Logout</button>
+        </div>
+      </section>
+
+      <!-- 4. Admin Dashboard Tab -->
+      <section class="tab" id="tab-admin" style="display:none;">
+        <form id="adminLoginForm" class="card">
+          <h2>Admin Login</h2>
+          <label>Email</label>
+          <input type="email" required value="admin@hospital.com">
+          <label>Password</label>
+          <input type="password" required value="admin123">
+          <button type="submit">Login</button>
+          <div class="demo">Demo: admin@hospital.com / admin123</div>
+        </form>
+        <div class="card" id="adminDashboard" style="display:none;">
+          <h3>Welcome, Admin</h3>
+          <p>Queue configuration and analytics will be here.</p>
+          <button onclick="adminLogout()" class="logout-btn">Logout</button>
+        </div>
+      </section>
+
+      <!-- 5. Public Display Tab -->
+      <section class="tab" id="tab-public" style="display:none;">
+        <div class="card">
+          <h2>Current Queue Status</h2>
+          <div>Now Serving</div>
+          <div class="public-nowserving">---</div>
+          <div>No patient in consultation</div>
+          <b>Next in Queue</b><br>
+          <span>No patients waiting</span>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
