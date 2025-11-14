@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patient | SR Hospital</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="patient-navbar" id="patientNav" style="display: none;">
+    <span>SR Hospital</span>
+    <div>
+      <a href="#" id="navDashboard" onclick="showPage('dashboard')">Dashboard</a>
+      <a href="#" id="navBook" onclick="showPage('bookAppointment')">Book Appointment</a>
+      <a href="#" id="navQueue" onclick="showPage('queueStatus')">View Queue</a>
+      <a href="#" id="navMyAppointments" onclick="showPage('myAppointments')">My Appointments</a>
+      <a href="#" id="navNotifications" onclick="showPage('notifications')">Notifications</a>
+      <a href="#" id="navProfile" onclick="showPage('profile')">Profile</a>
+      <a href="index.html">Logout</a>
+    </div>
+  </nav>
+  <main class="main-content">
+    <!-- Patient Role Welcome -->
+    <section id="roleWelcome" class="page">
+      <h2>Patient Portal</h2>
+      <div class="side-by-side" style="margin-top:40px;">
+        <button class="plain-btn" onclick="showPage('register')">Register</button>
+        <button class="plain-btn" onclick="showPage('login')">Login</button>
+      </div>
+    </section>
+    <!-- Register -->
+    <section id="register" class="page" style="display:none;">
+      <h2>Patient Registration</h2>
+      <form id="registerForm">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" required name="name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" required name="email" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" required name="password" />
+        </div>
+        <button type="submit" class="form-btn">Continue</button>
+      </form>
+    </section>
+    <!-- Login -->
+    <section id="login" class="page" style="display:none;">
+      <h2>Patient Login</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" required name="email" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" required name="password" />
+        </div>
+        <button type="submit" class="form-btn">Continue</button>
+      </form>
+    </section>
+    <!-- Dashboard -->
+    <section id="dashboard" class="page" style="display:none;">
+      <h2>Welcome, <span id="patientNameDisplay">Patient</span></h2>
+      <p>Choose an option from the menu to proceed.</p>
+    </section>
+    <!-- Book Appointment -->
+    <section id="bookAppointment" class="page" style="display:none;">
+      <h2>Book Appointment</h2>
+      <form id="appointmentForm">
+        <div class="form-group">
+          <label for="reason">Reason for Appointment</label>
+          <input type="text" name="reason" id="reason" required />
+        </div>
+        <div class="form-group">
+          <label for="department">Department</label>
+          <select name="department" id="departmentSelect" required>
+            <option value="">Select Department</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Orthopedics">Orthopedics</option>
+            <option value="Pediatrics">Pediatrics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="doctor">Doctor</label>
+          <select name="doctor" id="doctorSelect" required>
+            <option value="">Select Doctor</option>
+            <option value="Dr. Sharma">Dr. Sharma</option>
+            <option value="Dr. Singh">Dr. Singh</option>
+          </select>
+        </div>
+        <button type="submit" class="form-btn">Book</button>
+      </form>
+      <div id="bookingConfirmation" class="notification" style="display:none;"></div>
+    </section>
+    <!-- Queue Status -->
+    <section id="queueStatus" class="page" style="display:none;">
+      <h2>Queue Status</h2>
+      <div class="notification">
+        Your current position: <b>#4</b><br />
+        Estimated waiting time: <b>15 min</b>
+      </div>
+      <div id="turnNotification" class="notification" style="display:none;">
+        It’s your turn! Please proceed to consultation room.
+      </div>
+      <button class="form-btn" onclick="notifyTurn()">Simulate Turn Alert</button>
+    </section>
+    <!-- My Appointments -->
+    <section id="myAppointments" class="page" style="display:none;">
+      <h2>My Appointments</h2>
+      <ul id="appointmentList">
+        <li>Cardiology - Dr. Sharma - Status: Completed</li>
+        <li>Orthopedics - Dr. Singh - Status: Scheduled</li>
+      </ul>
+    </section>
+    <!-- Notifications -->
+    <section id="notifications" class="page" style="display:none;">
+      <h2>Notifications</h2>
+      <ul id="notificationList">
+        <li>Your appointment (Cardiology) is confirmed. Token #102.</li>
+        <li>It’s your turn for consultation! Please proceed.</li>
+      </ul>
+    </section>
+    <!-- Profile -->
+    <section id="profile" class="page" style="display:none;">
+      <h2>Profile</h2>
+      <form id="profileForm">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="profileName" value="John Doe" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="profileEmail" value="john.doe@example.com" />
+        </div>
+        <button type="button" class="form-btn" onclick="updateProfile()">Update</button>
+      </form>
+      <div id="updateMessage" class="notification" style="display:none;"></div>
+    </section>
+  </main>
+  <script src="patient.js"></script>
+</body>
+</html>

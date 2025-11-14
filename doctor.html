@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctor | SR Hospital</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="patient-navbar" id="doctorNav" style="display: none;">
+    <span>SR Hospital</span>
+    <div>
+      <a href="#" onclick="showPage('dashboard')" id="navDashboard">Dashboard</a>
+      <a href="#" onclick="showPage('queue')" id="navQueue">Queue</a>
+      <a href="#" onclick="showPage('patients')" id="navPatients">Patients</a>
+      <a href="#" onclick="showPage('notifications')" id="navNotifications">Notifications</a>
+      <a href="#" onclick="showPage('profile')" id="navProfile">Profile</a>
+      <a href="index.html">Logout</a>
+    </div>
+  </nav>
+  <main class="main-content">
+
+    <!-- Doctor Login: Only login (employee id + password) -->
+    <section id="login" class="page">
+      <h2>Doctor Login</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Employee ID</label>
+          <input type="text" required name="empid" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" required name="password" />
+        </div>
+        <button type="submit" class="form-btn">Continue</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="page" style="display:none;">
+      <h2>Welcome, Dr. <span id="doctorNameDisplay">[Name]</span></h2>
+      <p>Select an item from the menu to manage appointments and patients.</p>
+    </section>
+
+    <!-- Queue -->
+    <section id="queue" class="page" style="display:none;">
+      <h2>Today's Queue</h2>
+      <table style="width:80%;margin:auto;border-collapse:collapse;">
+        <tr>
+          <th>Token</th>
+          <th>Patient Name</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>102</td>
+          <td>Rahul Gupta</td>
+          <td>Waiting</td>
+          <td>
+            <button class="form-btn" onclick="alert('Marked In Consultation')">In Consultation</button>
+            <button class="form-btn" onclick="alert('Skipped Patient')">Skip</button>
+          </td>
+        </tr>
+        <tr>
+          <td>103</td>
+          <td>Priya Singh</td>
+          <td>Waiting</td>
+          <td>
+            <button class="form-btn" onclick="alert('Marked In Consultation')">In Consultation</button>
+            <button class="form-btn" onclick="alert('Skipped Patient')">Skip</button>
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- Patients -->
+    <section id="patients" class="page" style="display:none;">
+      <h2>Today's Patients</h2>
+      <ul>
+        <li>Rahul Gupta - Reason: Fever - Token: 102 - Status: Waiting</li>
+        <li>Priya Singh - Reason: Checkup - Token: 103 - Status: Waiting</li>
+      </ul>
+    </section>
+
+    <!-- Notifications -->
+    <section id="notifications" class="page" style="display:none;">
+      <h2>Notifications</h2>
+      <ul>
+        <li>Next patient assigned.</li>
+        <li>Patient Priya Singh marked as No Show.</li>
+      </ul>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile" class="page" style="display:none;">
+      <h2>Doctor Profile</h2>
+      <form id="profileForm">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="profileName" value="Dr. Sharma" />
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <input type="text" id="profileDept" value="Cardiology" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="profileEmail" value="dr.sharma@srhospital.com" />
+        </div>
+        <button type="button" class="form-btn" onclick="updateProfile()">Update</button>
+      </form>
+      <div id="updateMessage" class="notification" style="display:none;"></div>
+    </section>
+
+  </main>
+  <script src="doctor.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Receptionist | SR Hospital</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="patient-navbar" id="adminNav" style="display: none;">
+    <span>SR Hospital</span>
+    <div>
+      <a href="#" onclick="showPage('dashboard')" id="navDashboard">Dashboard</a>
+      <a href="#" onclick="showPage('manageQueue')" id="navManageQueue">Manage Queue</a>
+      <a href="#" onclick="showPage('assignPatient')" id="navAssignPatient">Assign Patient</a>
+      <a href="#" onclick="showPage('analytics')" id="navAnalytics">Analytics</a>
+      <a href="#" onclick="showPage('notifications')" id="navNotifications">Notifications</a>
+      <a href="#" onclick="showPage('profile')" id="navProfile">Profile</a>
+      <a href="index.html">Logout</a>
+    </div>
+  </nav>
+  <main class="main-content">
+    <!-- Admin Login -->
+    <section id="login" class="page">
+      <h2>Receptionist Login</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Employee ID</label>
+          <input type="text" required name="empid" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" required name="password" />
+        </div>
+        <button type="submit" class="form-btn">Continue</button>
+      </form>
+    </section>
+    <!-- Dashboard -->
+    <section id="dashboard" class="page" style="display:none;">
+      <h2>Welcome, Receptionist</h2>
+      <p>Use the navigation menu to manage patient queues, assignments, and analytics.</p>
+    </section>
+    <!-- Manage Queue -->
+    <section id="manageQueue" class="page" style="display:none;">
+      <h2>Manage Queue</h2>
+      <table style="width:80%; margin:auto; border-collapse:collapse;">
+        <tr>
+          <th>Token</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Doctor</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>102</td>
+          <td>Rahul Gupta</td>
+          <td>Cardiology</td>
+          <td>Dr. Sharma</td>
+          <td>Waiting</td>
+          <td>
+            <button class="form-btn" onclick="alert('Patient marked as In Consultation')">In Consultation</button>
+            <button class="form-btn" onclick="alert('Patient marked as Completed')">Complete</button>
+          </td>
+        </tr>
+      </table>
+    </section>
+    <!-- Assign Patient -->
+    <section id="assignPatient" class="page" style="display:none;">
+      <h2>Assign Patient to Doctor</h2>
+      <form>
+        <div class="form-group">
+          <label>Patient Name</label>
+          <input type="text" placeholder="Enter patient name" />
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <select>
+            <option value="">Select Department</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Orthopedics">Orthopedics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Doctor</label>
+          <select>
+            <option value="">Select Doctor</option>
+            <option value="Dr. Sharma">Dr. Sharma</option>
+            <option value="Dr. Singh">Dr. Singh</option>
+          </select>
+        </div>
+        <button type="button" class="form-btn" onclick="alert('Patient assigned to doctor!')">Assign</button>
+      </form>
+    </section>
+    <!-- Analytics -->
+    <section id="analytics" class="page" style="display:none;">
+      <h2>Analytics</h2>
+      <ul>
+        <li>Total patients served: 12</li>
+        <li>Average waiting time: 16 minutes</li>
+        <li>Most active doctor: Dr. Sharma</li>
+      </ul>
+    </section>
+    <!-- Notifications -->
+    <section id="notifications" class="page" style="display:none;">
+      <h2>Notifications</h2>
+      <ul>
+        <li>Token 102 is next for consultation.</li>
+        <li>Patient Priya Singh successfully assigned to Dr. Sharma.</li>
+      </ul>
+    </section>
+    <!-- Profile -->
+    <section id="profile" class="page" style="display:none;">
+      <h2>Profile</h2>
+      <form id="profileForm">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" value="Receptionist Name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" value="reception@srhospital.com" />
+        </div>
+        <button type="button" class="form-btn" onclick="alert('Profile updated')">Update</button>
+      </form>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
